@@ -6,6 +6,8 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "09:00"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     reviewers:
       - "cedwards"
@@ -13,12 +15,13 @@ updates:
       - "dependencies"
       - "go"
     groups:
-      go-patch:
-        # Batch low-risk patch bumps: fewer PRs, fewer CI runs.
+      go-patch-minor:
+        # Batch low-risk patch/minor bumps: fewer PRs, fewer CI runs.
         patterns:
           - "*"
         update-types:
           - "patch"
+          - "minor"
     commit-message:
       prefix: "deps"
       include: "scope"
@@ -29,12 +32,22 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "09:00"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     reviewers:
       - "cedwards"
     labels:
       - "dependencies"
       - "github-actions"
+    groups:
+      github-actions-patch-minor:
+        # Batch low-risk patch/minor bumps: fewer PRs, fewer CI runs.
+        patterns:
+          - "*"
+        update-types:
+          - "patch"
+          - "minor"
     commit-message:
       prefix: "ci"
       include: "scope"
